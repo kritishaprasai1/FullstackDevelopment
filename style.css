@@ -1,0 +1,826 @@
+
+/* =====================================
+   1. GLOBAL STYLES
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --secondary: #0f172a;
+    --background: #f8fafc;
+    --white: #ffffff;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --light-blue: #eff6ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary);
+    transition: 0.3s ease;
+}
+
+ul, ol {
+    padding-left: 22px;
+}
+
+.container {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+}
+
+.section-spacing {
+    margin-bottom: 65px;
+}
+
+
+/* =====================================
+   2. HEADER AND NAVIGATION
+===================================== */
+
+.site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--secondary);
+}
+
+.brand-icon {
+    font-size: 38px;
+}
+
+.brand h1 {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.brand p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.main-nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+}
+
+.main-nav a {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.main-nav a:hover {
+    color: var(--primary);
+}
+
+
+/* =====================================
+   3. HERO SECTION
+===================================== */
+.hero {
+    background: linear-gradient(120deg, #eff6ff, #dbeafe);
+    padding: 75px 0;
+}
+
+.hero-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.eyebrow,
+.section-label {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.hero-content h2 {
+    font-size: clamp(36px, 5vw, 57px);
+    line-height: 1.15;
+    color: var(--secondary);
+    margin: 20px 0;
+}
+
+.hero-content h2 span {
+    color: var(--primary);
+}
+
+.hero-content > p {
+    max-width: 530px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: var(--white);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.hero-image {
+    flex: 1;
+    min-width: 0;
+    background: var(--white);
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px #1e40af20;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.hero-image figcaption {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 10px;
+}
+
+
+/* =====================================
+   4. MAIN CONTENT AND SIDEBAR
+===================================== */
+
+.main-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 285px;
+    gap: 35px;
+    padding-top: 65px;
+    padding-bottom: 30px;
+}
+
+.intro h2,
+.section-heading h2 {
+    color: var(--secondary);
+    font-size: 29px;
+    margin: 10px 0;
+}
+
+.intro p {
+    max-width: 750px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.text-link {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   5. COURSE CARDS - CSS GRID
+===================================== */
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.course-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px #0f172a12;
+}
+
+.course-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.course-category {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.card-content h3 {
+    color: var(--secondary);
+    margin: 9px 0;
+    font-size: 19px;
+}
+
+.card-content p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.card-content a {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   6. RESOURCE SECTION - CSS GRID
+===================================== */
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.resource-card {
+    background: var(--white);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.featured-resource {
+    grid-column: span 2;
+    background: var(--light-blue);
+    border-color: #bfdbfe;
+}
+
+.resource-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.resource-card h3 {
+    color: var(--secondary);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.resource-card p,
+.resource-card li {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.resource-card ul,
+.resource-card ol {
+    margin: 15px 0;
+}
+
+.resource-card li {
+    margin-bottom: 8px;
+}
+
+.resource-card > a {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   7. STUDY TIPS SECTION - FLEXBOX
+===================================== */
+
+.study-banner {
+    background: var(--secondary);
+    color: var(--white);
+    padding: 30px;
+    border-radius: 14px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.study-banner > div:first-child {
+    flex-basis: 100%;
+}
+
+.study-banner .section-label {
+    color: #93c5fd;
+}
+
+.study-banner h2 {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.study-banner p {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.study-tip {
+    flex: 1 1 140px;
+}
+
+.study-tip span {
+    font-size: 28px;
+}
+
+.study-tip h3 {
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+
+/* =====================================
+   8. MULTIMEDIA SECTION
+===================================== */
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.media-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.media-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.media-heading > span {
+    font-size: 30px;
+}
+
+.media-heading h3 {
+    color: var(--secondary);
+    font-size: 17px;
+}
+
+.media-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.media-card video {
+    width: 100%;
+    border-radius: 8px;
+    background: #000;
+}
+
+.media-caption {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.audio-content {
+    background: var(--light-blue);
+    padding: 30px 15px;
+    border-radius: 9px;
+    text-align: center;
+}
+
+.audio-icon {
+    font-size: 38px;
+}
+
+.audio-content h4 {
+    color: var(--secondary);
+    margin: 8px 0;
+}
+
+.audio-content p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.audio-content audio {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.audio-content .audio-note {
+    margin-top: 12px;
+}
+
+
+/* =====================================
+   9. SIDEBAR
+===================================== */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.sidebar-card {
+    background: var(--white);
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.sidebar-card h2 {
+    color: var(--secondary);
+    font-size: 21px;
+    margin: 12px 0 20px;
+}
+
+.announcement {
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+}
+
+.announcement:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.announcement-date {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.announcement h3 {
+    color: var(--secondary);
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.announcement p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.quick-links {
+    list-style: none;
+    padding: 0;
+}
+
+.quick-links li {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    font-size: 13px;
+}
+
+.quick-links li:last-child {
+    border-bottom: none;
+}
+
+.quick-links a {
+    color: var(--text);
+}
+
+.quick-links a:hover {
+    color: var(--primary);
+    padding-left: 5px;
+}
+
+.sidebar-quote {
+    background: var(--light-blue);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.sidebar-quote > span {
+    font-size: 35px;
+    color: var(--primary);
+}
+
+.sidebar-quote p {
+    color: var(--secondary);
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.sidebar-quote strong {
+    font-size: 12px;
+    color: var(--primary);
+}
+
+
+/* =====================================
+   10. FOOTER - CSS GRID
+===================================== */
+
+.site-footer {
+    background: #0f172a;
+    color: var(--white);
+    padding: 55px 0 20px;
+    margin-top: 50px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+    gap: 35px;
+    padding-bottom: 35px;
+}
+
+.footer-grid h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.footer-grid h3 {
+    font-size: 15px;
+    margin-bottom: 17px;
+}
+
+.footer-grid p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.footer-grid ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-grid li {
+    margin-bottom: 10px;
+}
+
+.footer-grid a {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.footer-grid a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-bottom p,
+.footer-bottom a {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   11. TABLET RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 950px) {
+
+    .header-container {
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 0;
+    }
+
+    .main-nav ul {
+        gap: 18px;
+    }
+
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar-quote {
+        grid-column: span 2;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =====================================
+   12. MOBILE RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .header-container {
+        align-items: flex-start;
+    }
+
+    .main-nav {
+        width: 100%;
+    }
+
+    .main-nav ul {
+        justify-content: flex-start;
+        gap: 12px 18px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 45px 0;
+    }
+
+    .hero-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+    }
+
+    .hero-content h2 {
+        font-size: 37px;
+    }
+
+    .hero-image img {
+        height: 230px;
+    }
+
+    .main-layout {
+        padding-top: 40px;
+    }
+
+    .intro h2,
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .course-grid,
+    .resource-grid,
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-resource {
+        grid-column: span 1;
+    }
+
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar-quote {
+        grid-column: auto;
+    }
+
+    .study-banner {
+        flex-direction: column;
+    }
+
+    .study-banner h2 {
+        font-size: 22px;
+    }
+
+    .study-tip {
+        flex: 1 1 auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        text-align: center;
+    }
+
+}
+
+
+/* =====================================
+   END OF STYLESHEET
+===================================== */
+
+
